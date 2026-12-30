@@ -1,0 +1,22 @@
+Call-ID: 02-missing-refresh-no-record-route@example.invalid
+  Time       Message                     Timer headers
+  +0s        INVITE (1)                  Session-Expires=1800  Min-SE=90  Supported:timer
+  +0s        200 (1 INVITE)              Session-Expires=1800;refresher=uac  Supported:timer  Require:timer
+  +1s        ACK (1)
+  +900s      UPDATE (2)                  Session-Expires=1800;refresher=uac  Min-SE=90  Supported:timer
+  +1768s     BYE (101)
+  Dialog bob1
+    From +0s: 1800s, refresher=uac -> caller
+      refresh due +900s | expiry BYE +1768s | expires +1800s
+    Ended at +1768s
+  Findings:
+    FAIL REFRESH_NOT_COMPLETED: Session expected a refresh from caller at +900s. A refresh was attempted, but no
+      successful refresh response was captured. BYE by callee at +1768s, at or after the recommended expiry BYE
+      time +1768s.
+    WARN NO_RECORD_ROUTE: The initial request passed through a proxy (multiple Via headers), but the successful
+      response has no Record-Route. Mid-dialog requests may bypass that proxy.
+    WARN PRIVATE_CONTACT: The callee Contact uses private address 10.0.0.20; refresher is the caller. The
+      refresher sends to this Contact through its route set, so verify that the proxy or SBC forwards refresh
+      requests through NAT.
+
+Verdict: FAIL

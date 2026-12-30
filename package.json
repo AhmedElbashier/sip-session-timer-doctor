@@ -1,0 +1,37 @@
+{
+  "name": "sip-session-timer-doctor",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript CLI for diagnosing SIP session timers (RFC 4028) from text traces.",
+  "type": "module",
+  "bin": {
+    "sip-session-timer-doctor": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "sip",
+    "voip",
+    "session-timers",
+    "rfc4028",
+    "typescript",
+    "kamailio",
+    "freeswitch",
+    "asterisk"
+  ],
+  "author": "Ahmed Elbashier",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmedElbashier/sip-session-timer-doctor.git"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22.0.0"
+  }
+}

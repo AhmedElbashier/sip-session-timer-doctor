@@ -1,0 +1,46 @@
+
+> sip-session-timer-doctor@0.1.0 test
+> npm run build && node --test "test/*.test.ts"
+
+
+> sip-session-timer-doctor@0.1.0 build
+> tsc -p tsconfig.build.json
+
+✔ deadlines for the recommended 30-minute interval (1.300166ms)
+✔ short intervals use one third as the BYE margin (0.176529ms)
+✔ parses Session-Expires parameters (0.33078ms)
+✔ handles compact headers, folded lines, CRLF and ANSI (1.558937ms)
+✔ does not match option tags by substring (0.451809ms)
+✔ splits comma lists outside quoted names and URIs (0.130414ms)
+✔ accepts ISO timestamps with different offsets (1.948168ms)
+✔ accepts inline timestamps (0.373846ms)
+✔ handles clock timestamps across midnight (0.46286ms)
+✔ healthy refreshes reset the timer (1.143632ms)
+✔ unanswered refresh and missing Record-Route are flagged (0.46044ms)
+✔ refresher is relative to each transaction (0.64649ms)
+✔ repeated unchanged retries after 422 are flagged (0.408496ms)
+✔ 422 without Min-SE is flagged (0.278921ms)
+✔ capture end marker reveals a refresh that never happened (0.260833ms)
+✔ 2xx without Session-Expires disables the negotiated timer (0.354681ms)
+✔ short capture is incomplete rather than failed (0.18924ms)
+✔ overdue refresh before expiry is a warning (0.172684ms)
+✔ early BYE ends the call normally (0.169421ms)
+✔ 408 response to a refresh is a failure (0.272899ms)
+✔ duplicate 2xx retransmissions do not extend the timer (0.171978ms)
+✔ forked dialogs keep independent timers (0.229449ms)
+✔ separate Call-IDs are analyzed separately (1.110375ms)
+✔ flags inconsistent negotiation headers (0.310215ms)
+✔ flags values below 90 and missing Supported (0.193028ms)
+✔ flags a refresh that omits the recorded route (0.467899ms)
+✔ missing timestamps are reported (0.16145ms)
+✔ mixed timestamp formats produce a warning (0.123294ms)
+✔ classifies private and documentation addresses (0.161483ms)
+✔ CLI supports stdin, JSON and exit codes (210.843145ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.750631
